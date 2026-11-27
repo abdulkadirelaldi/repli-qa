@@ -1,5 +1,11 @@
 // Git Acil Servis — arayüz: soru → bekleme döngüsü → klip.
+// Sunucu gerektirmez: katalog fetch ile yüklenir, seçim tarayıcıda router.js ile yapılır.
+import { createRouter } from "./router.js";
+
 const $ = (id) => document.getElementById(id);
+const routerReady = fetch(new URL("../data/catalog.json", import.meta.url))
+  .then((r) => r.json())
+  .then(createRouter);
 const screens = { idle: $("idle"), waiting: $("waiting"), clip: $("clip") };
 const MIN_WAIT_MS = 1200; // Bekleme döngüsü en az bu kadar oynar (Recep "düşünüyor" anı).
 
@@ -109,12 +115,9 @@ async function ask(query) {
   startWaiting();
   const started = performance.now();
   try {
-    const res = await fetch("/api/route", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query }),
-    });
-    const data = await res.json();
+    const router = await routerReady;
+    const decision = router.route(query);
+    const data = { decision, clip: router.clip(decision.clip_id) };
     const left = MIN_WAIT_MS - (performance.now() - started);
     if (left > 0) await new Promise((r) => setTimeout(r, left));
     stopWaiting();
@@ -122,7 +125,8 @@ async function ask(query) {
   } catch (err) {
     stopWaiting();
     show("idle");
-    screens.idle.querySelector("p").textContent = "Sunucuya ulaşılamadı. python3 src/server.py çalışıyor mu?";
+    screens.idle.querySelector("p").textContent = "Klip kataloğu yüklenemedi. Sayfayı bir HTTP sunucusu üzerinden açtığından emin ol.";
+    console.error(err);
   } finally {
     btn.disabled = false;
     $("q").focus();

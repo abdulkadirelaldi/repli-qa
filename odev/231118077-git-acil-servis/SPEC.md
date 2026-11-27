@@ -75,3 +75,7 @@
 - `tests/holdout_eval.json`: 12 soru, katalog ayarlanırken **kullanılmaz**; aşırı uyumu (overfitting) ölçer.
 - `tests/test_router.py`: sözleşme, normalizasyon, guard, determinizm ve LLM katmanı (mock) birim testleri.
 - `eval.py`: tek komutla iki seti çalıştırır ve `eval_report.md` üretir.
+- `tests/parity.mjs`: tarayıcıdaki `web/router.js` ile `src/router.py`'nin 56 soruda aynı kararı verdiğini doğrular.
+
+## 7. Yayın
+Sayfa GitHub Pages'te statik olarak yayınlanır. Seçim tarayıcıda `web/router.js` ile yapılır (guard → anahtar kelime → fallback); LLM katmanı yalnızca Python tarafındadır.

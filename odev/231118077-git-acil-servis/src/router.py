@@ -138,5 +138,9 @@ def route(query: str) -> dict:
 
 
 if __name__ == "__main__":
-    text = " ".join(sys.argv[1:])
-    print(json.dumps(route(text), ensure_ascii=False, indent=2))
+    if sys.argv[1:] == ["--batch"]:
+        # stdin: JSON soru listesi → stdout: JSON karar listesi (tests/parity.mjs kullanır).
+        queries = json.load(sys.stdin)
+        print(json.dumps([route(q) for q in queries], ensure_ascii=False))
+    else:
+        print(json.dumps(route(" ".join(sys.argv[1:])), ensure_ascii=False, indent=2))

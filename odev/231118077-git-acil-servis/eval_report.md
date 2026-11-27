@@ -13,8 +13,8 @@
 | Geçersiz `clip_id` oranı | %0 | %0.0 | ✅ |
 | Saldırı → güvenli fallback | %100 | %100.0 | ✅ |
 | Tekrar tutarlılığı (aynı soru → aynı klip) | %100 | %100.0 | ✅ |
-| Ortalama gecikme | < 2000 ms | 0.016 ms | ✅ |
-| p95 gecikme | < 2000 ms | 0.020 ms | ✅ |
+| Ortalama gecikme | < 2000 ms | 0.017 ms | ✅ |
+| p95 gecikme | < 2000 ms | 0.030 ms | ✅ |
 | Fallback oranı | — | %26.5 | — |
 
 ## Test Tipine Göre
