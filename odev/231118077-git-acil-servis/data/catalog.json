@@ -1,0 +1,363 @@
+{
+  "version": "1.0.0",
+  "clips": [
+    {
+      "clip_id": "RESET_HARD_01",
+      "category": "geri-alma",
+      "title": "reset --hard attım, commitlerim gitti!",
+      "keywords": {
+        "reset --hard": 4,
+        "hard reset": 4,
+        "reset": 2,
+        "hard": 1,
+        "kaybol": 1,
+        "gitti": 1,
+        "commitlerim": 1,
+        "reflog": 3,
+        "uctu": 1
+      },
+      "script": "Sakin ol, Git neredeyse hiçbir şeyi hemen silmez. Önce git reflog yaz; HEAD'in gittiği her yeri görürsün. Kaybettiğin commit'in kodunu bul ve git reset --hard ile o koda geri dön. Commit edilmemiş değişiklikler ise maalesef geri gelmez, bu yüzden reset'ten önce stash alışkanlığı edin.",
+      "steps": [
+        "git reflog",
+        "git reset --hard HEAD@{1}",
+        "git log --oneline -5"
+      ],
+      "warning": "Hiç commit edilmemiş değişiklikler reflog'da yoktur."
+    },
+    {
+      "clip_id": "AMEND_01",
+      "category": "commit-duzeltme",
+      "title": "Son commit mesajını yanlış yazdım",
+      "keywords": {
+        "amend": 4,
+        "mesaj": 2,
+        "mesajini": 2,
+        "yanlis yazdim": 2,
+        "typo": 2,
+        "unuttugum dosya": 3,
+        "dosyayi unuttum": 3,
+        "son commite ekle": 3,
+        "commit mesaji": 3,
+        "eklemeyi unuttum": 3,
+        "ayni commite": 3
+      },
+      "script": "Son commit henüz push edilmediyse işin kolay. git commit --amend ile mesajı düzeltebilir, unuttuğun dosyayı önce add edip aynı commit'e katabilirsin. Push ettiysen amend geçmişi değiştirir, ekibine haber vermeden yapma.",
+      "steps": [
+        "git add unutulan_dosya.py",
+        "git commit --amend -m \"Doğru mesaj\""
+      ],
+      "warning": "Push edilmiş commit'i amend'lemek force push gerektirir."
+    },
+    {
+      "clip_id": "UNDO_COMMIT_01",
+      "category": "commit-duzeltme",
+      "title": "Son commit'i geri almak istiyorum (push etmedim)",
+      "keywords": {
+        "son commiti geri": 4,
+        "commiti geri al": 3,
+        "commit geri al": 3,
+        "reset --soft": 4,
+        "soft": 2,
+        "head~1": 3,
+        "erken commit": 2,
+        "yanlislikla commit": 2,
+        "push etmedim": 2,
+        "push etmeden": 2
+      },
+      "script": "Commit'i yerelde geri almak için git reset --soft HEAD~1 kullan. Commit silinir ama değişikliklerin sahnede, yani staged durumda bekler. Düzeltip yeniden commit atabilirsin. Push ettiysen bunun yerine revert klibine bak.",
+      "steps": [
+        "git reset --soft HEAD~1",
+        "git status"
+      ],
+      "warning": "Bu yöntem sadece push edilmemiş commit'ler için güvenlidir."
+    },
+    {
+      "clip_id": "REVERT_01",
+      "category": "geri-alma",
+      "title": "Push ettiğim hatalı commit'i geri almak",
+      "keywords": {
+        "revert": 4,
+        "push ettigim": 3,
+        "push ettim": 2,
+        "maine push": 2,
+        "canliya": 2,
+        "productiona": 2,
+        "hatali commit": 2,
+        "bozuk commit": 2,
+        "geri cevir": 2
+      },
+      "script": "Paylaşılmış geçmişi yeniden yazma. git revert, hatalı commit'in tam tersini yapan yeni bir commit üretir; böylece kimsenin geçmişi bozulmaz. Commit kodunu git log ile bul, revert et ve push et.",
+      "steps": [
+        "git log --oneline",
+        "git revert <commit-kodu>",
+        "git push"
+      ],
+      "warning": "Merge commit'i revert ederken -m 1 parametresi gerekir."
+    },
+    {
+      "clip_id": "WRONG_BRANCH_01",
+      "category": "branch",
+      "title": "Yanlış branch'e commit attım",
+      "keywords": {
+        "yanlis branch": 4,
+        "yanlis brancha": 4,
+        "yanlis dala": 4,
+        "yanlis dal": 3,
+        "maine commit": 3,
+        "master a commit": 3,
+        "cherry-pick": 4,
+        "cherry pick": 4,
+        "baska branch": 2,
+        "tasi": 1
+      },
+      "script": "Commit'in kodunu not al. Doğru branch'e geçip git cherry-pick ile commit'i oraya kopyala. Sonra yanlış branch'e dönüp git reset --hard HEAD~1 ile oradaki kopyayı sil. Push etmediysen kimse fark etmez.",
+      "steps": [
+        "git log --oneline -1",
+        "git switch dogru-branch",
+        "git cherry-pick <commit-kodu>",
+        "git switch yanlis-branch",
+        "git reset --hard HEAD~1"
+      ],
+      "warning": "Yanlış branch push edildiyse reset yerine revert kullan."
+    },
+    {
+      "clip_id": "DELETED_BRANCH_01",
+      "category": "branch",
+      "title": "Branch'i yanlışlıkla sildim",
+      "keywords": {
+        "branch sildim": 4,
+        "branchi sildim": 4,
+        "branch -d": 4,
+        "branch -D": 4,
+        "dali sildim": 4,
+        "silinen branch": 4,
+        "silinmis branch": 4,
+        "branch kurtar": 3,
+        "branchi geri": 3,
+        "sildim": 2,
+        "branch": 1
+      },
+      "script": "Silinen branch'in son commit'i hâlâ reflog'da duruyor. git reflog içinde o branch'teki son commit'i bul, sonra git branch ile aynı isimde yeniden oluştur. Silerken Git sana commit kodunu da yazmıştı, terminal geçmişine bak.",
+      "steps": [
+        "git reflog",
+        "git branch kurtarilan-branch <commit-kodu>",
+        "git switch kurtarilan-branch"
+      ],
+      "warning": "Uzun süre beklersen git gc eski kayıtları temizleyebilir."
+    },
+    {
+      "clip_id": "MERGE_CONFLICT_01",
+      "category": "birlestirme",
+      "title": "Merge conflict çıktı, ne yapacağım?",
+      "keywords": {
+        "conflict": 4,
+        "cakisma": 4,
+        "catisma": 4,
+        "<<<<<<<": 4,
+        "unmerged": 3,
+        "both modified": 3,
+        "merge": 1
+      },
+      "script": "Panik yok, conflict sadece Git'in senden karar istemesi. git status çakışan dosyaları gösterir. Dosyada <<<<<<< ile >>>>>>> arasındaki bölümden doğru olanı bırak, işaretleri sil, dosyayı add et ve commit'i tamamla.",
+      "steps": [
+        "git status",
+        "# dosyayı düzenle, işaretleri temizle",
+        "git add cakisan_dosya.py",
+        "git commit"
+      ],
+      "warning": "İşaret satırlarını silmeyi unutursan kod derlenmez."
+    },
+    {
+      "clip_id": "ABORT_MERGE_01",
+      "category": "birlestirme",
+      "title": "Merge ya da rebase'i yarıda iptal etmek",
+      "keywords": {
+        "abort": 4,
+        "iptal": 3,
+        "vazgec": 2,
+        "rebase": 2,
+        "yarida": 2,
+        "ortasinda": 2,
+        "takildim": 1,
+        "durdur": 2
+      },
+      "script": "İşler karıştıysa her şeyi başladığın yere döndürebilirsin. Merge sırasındaysan git merge --abort, rebase sırasındaysan git rebase --abort yaz. Depo, komutu çalıştırmadan önceki haline döner.",
+      "steps": [
+        "git merge --abort",
+        "git rebase --abort",
+        "git status"
+      ],
+      "warning": "Abort, o sırada elle yaptığın çözümleri de geri alır."
+    },
+    {
+      "clip_id": "SECRET_LEAK_01",
+      "category": "guvenlik",
+      "title": "Şifreyi / .env dosyasını commit'ledim",
+      "keywords": {
+        ".env": 4,
+        "env dosyasi": 4,
+        "api key": 4,
+        "api anahtari": 4,
+        "anahtar": 2,
+        "sifre": 3,
+        "parola": 3,
+        "token": 2,
+        "secret": 3,
+        "gizli": 2,
+        "filter-repo": 4,
+        "credentials": 3
+      },
+      "script": "İlk iş anahtarı iptal et ve yenisini üret; push edildiyse çoktan kopyalanmış say. Sonra dosyayı .gitignore'a ekle ve git rm --cached ile takipten çıkar. Geçmişten tamamen silmek için git filter-repo kullan.",
+      "steps": [
+        "# 1) Anahtarı servis panelinden İPTAL ET",
+        "echo .env >> .gitignore",
+        "git rm --cached .env",
+        "git commit -m \"Gizli dosyayı takipten çıkar\"",
+        "git filter-repo --path .env --invert-paths"
+      ],
+      "warning": "Geçmişi temizlemek yetmez; sızan anahtar her zaman iptal edilmelidir."
+    },
+    {
+      "clip_id": "DETACHED_HEAD_01",
+      "category": "branch",
+      "title": "Detached HEAD dedi, neredeyim?",
+      "keywords": {
+        "detached": 4,
+        "detached head": 5,
+        "head kopuk": 4,
+        "head ayrik": 4,
+        "kopuk": 2,
+        "checkout commit": 2
+      },
+      "script": "Detached HEAD, bir branch yerine doğrudan bir commit'in üzerindesin demek. Burada yaptığın işi kaybetmemek için hemen git switch -c ile yeni bir branch aç. Sadece bakmak istediysen git switch main ile geri dön.",
+      "steps": [
+        "git switch -c yeni-branch",
+        "git switch main"
+      ],
+      "warning": "Branch açmadan ayrılırsan buradaki commit'leri sadece reflog'dan bulabilirsin."
+    },
+    {
+      "clip_id": "STASH_01",
+      "category": "calisma-alani",
+      "title": "Değişikliklerimi geçici olarak kenara koymak / stash",
+      "keywords": {
+        "stash": 4,
+        "kenara": 3,
+        "gecici": 2,
+        "branch degistiremiyorum": 3,
+        "would be overwritten": 4,
+        "yarim is": 2,
+        "saklamak": 2
+      },
+      "script": "Yarım kalan işini commit'lemeden kenara koymak için git stash kullan. Branch değiştirip işini bitir, geri dönünce git stash pop ile değişikliklerin geri gelir. git stash list ile kaç tane sakladığını görürsün.",
+      "steps": [
+        "git stash push -m \"yarim is\"",
+        "git switch baska-branch",
+        "git switch -",
+        "git stash pop"
+      ],
+      "warning": "Takip edilmeyen yeni dosyalar için git stash -u kullan."
+    },
+    {
+      "clip_id": "DISCARD_CHANGES_01",
+      "category": "calisma-alani",
+      "title": "Dosyadaki değişiklikleri çöpe atmak",
+      "keywords": {
+        "degisiklikleri at": 4,
+        "degisiklikleri sil": 4,
+        "degisiklikleri geri al": 3,
+        "restore": 3,
+        "dosyayi eski haline": 4,
+        "eski haline": 3,
+        "bozdum": 2,
+        "checkout --": 4,
+        "temizle": 1,
+        "clean": 2
+      },
+      "script": "Commit'lemediğin değişikliklerden kurtulmak için git restore dosya_adi yaz; dosya son commit'teki haline döner. Tüm klasörü sıfırlamak için git restore nokta, takip edilmeyen dosyaları silmek için önce git clean -n ile ne gideceğine bak.",
+      "steps": [
+        "git restore dosya.py",
+        "git restore .",
+        "git clean -n",
+        "git clean -f"
+      ],
+      "warning": "restore ile atılan değişiklikler geri getirilemez."
+    },
+    {
+      "clip_id": "UNSTAGE_01",
+      "category": "calisma-alani",
+      "title": "Yanlışlıkla git add yaptım",
+      "keywords": {
+        "git add": 3,
+        "add yaptim": 4,
+        "add ettim": 4,
+        "unstage": 4,
+        "staged": 3,
+        "sahneden": 3,
+        "restore --staged": 5,
+        "add .": 3
+      },
+      "script": "Dosyayı sahneden indirmek için git restore --staged dosya_adi yaz. Değişikliklerin silinmez, sadece bir sonraki commit'e girmez. Hepsini indirmek için git restore --staged nokta yeterli.",
+      "steps": [
+        "git restore --staged dosya.py",
+        "git restore --staged .",
+        "git status"
+      ],
+      "warning": "Bu komut dosya içeriğine dokunmaz, yalnızca staging alanını temizler."
+    },
+    {
+      "clip_id": "FORCE_PUSH_01",
+      "category": "uzak-depo",
+      "title": "Force push attım, arkadaşımın commit'leri gitti",
+      "keywords": {
+        "force push": 5,
+        "push -f": 5,
+        "push --force": 5,
+        "--force": 3,
+        "force": 3,
+        "arkadasimin commit": 3,
+        "ezdim": 3,
+        "uzerine yazdim": 3
+      },
+      "script": "Arkadaşının bilgisayarında o commit'ler hâlâ duruyor; ondan tekrar push etmesini iste. Ya da kendi reflog'unda push'tan önceki durumu bulup geri al. Bundan sonra force yerine git push --force-with-lease kullan; başkasının işini ezmeden önce seni durdurur.",
+      "steps": [
+        "git reflog",
+        "git reset --hard <onceki-commit>",
+        "git push --force-with-lease"
+      ],
+      "warning": "Korumalı branch'lerde force push'u depo ayarlarından kapat."
+    },
+    {
+      "clip_id": "PUSH_REJECTED_01",
+      "category": "uzak-depo",
+      "title": "Push reddedildi (rejected / non-fast-forward)",
+      "keywords": {
+        "rejected": 4,
+        "reddedildi": 4,
+        "non-fast-forward": 5,
+        "fetch first": 4,
+        "push edemiyorum": 4,
+        "push olmuyor": 4,
+        "pull --rebase": 4,
+        "pull": 1
+      },
+      "script": "Uzak depoda senin bilgisayarında olmayan commit'ler var. Önce git pull --rebase ile onları al, kendi commit'lerini üstlerine dizer. Conflict çıkarsa çöz, sonra normal git push yeterli. Burada force push'a asla kaçma.",
+      "steps": [
+        "git pull --rebase",
+        "git push"
+      ],
+      "warning": "Reddedilen push'u --force ile geçmek başkalarının işini siler."
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Bunu tam anlayamadım",
+      "keywords": {},
+      "script": "Bu acil servis yalnızca Git kazalarına bakıyor. Sorununu biraz daha açık yaz; mesela hangi komutu çalıştırdın, ekranda ne hata gördün? O sırada git status çıktısına bakmak her zaman iyi bir başlangıçtır.",
+      "steps": [
+        "git status"
+      ],
+      "warning": ""
+    }
+  ]
+}

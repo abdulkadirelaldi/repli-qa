@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Acil Servis 🚑</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>🚑 Git Acil Servis</h1>
+      <p class="sub">Git'te bir şeyleri mi bozdun? Ne olduğunu yaz, nöbetçi doktor doğru kurtarma klibini açsın.</p>
+    </header>
+
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="screen idle" id="idle">
+        <div class="doctor">👩‍⚕️</div>
+        <p>Nöbetçi doktor hazır. Paniğini anlat.</p>
+      </div>
+
+      <div class="screen waiting hidden" id="waiting">
+        <div class="pulse"><span></span><span></span><span></span></div>
+        <pre class="term" id="waitTerm"></pre>
+      </div>
+
+      <div class="screen clip hidden" id="clip">
+        <div class="clip-head">
+          <span class="badge" id="clipCat"></span>
+          <h2 id="clipTitle"></h2>
+        </div>
+        <video id="clipVideo" class="hidden" controls playsinline></video>
+        <p class="script" id="clipScript"></p>
+        <pre class="term" id="clipSteps"></pre>
+        <p class="warn hidden" id="clipWarn"></p>
+        <details class="meta">
+          <summary>Router kararı (JSON)</summary>
+          <pre id="clipJson"></pre>
+        </details>
+      </div>
+    </section>
+
+    <form id="askForm" class="ask" autocomplete="off">
+      <input id="q" maxlength="500" placeholder="ör. Yanlışlıkla git reset --hard attım!" aria-label="Git sorunun">
+      <button type="submit" id="askBtn">SOR</button>
+    </form>
+
+    <div class="chips" id="chips">
+      <button type="button">reset --hard attım, her şey gitti</button>
+      <button type="button">Yanlış branch'e commit attım</button>
+      <button type="button">.env dosyamı pushladım</button>
+      <button type="button">Merge conflict çıktı</button>
+      <button type="button">Push rejected hatası</button>
+    </div>
+
+    <footer>
+      <label><input type="checkbox" id="voice" checked> Sesli anlatım</label>
+      <span>YZM301 · repli-qa · 231118077</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
