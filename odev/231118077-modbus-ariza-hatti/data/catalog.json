@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "domain": "Modbus RTU / RS-485 ve STM32 saha arızaları",
+  "wait_video": null,
+  "clips": [
+    {
+      "clip_id": "NO_RESPONSE_01",
+      "category": "iletisim",
+      "title": "Slave hiç cevap vermiyor (timeout)",
+      "keywords": {
+        "cevap vermiyor": 4,
+        "cevap yok": 4,
+        "yanit vermiyor": 4,
+        "yanit yok": 4,
+        "timeout": 4,
+        "zaman asimi": 4,
+        "no response": 4,
+        "sessiz": 2,
+        "donmuyor": 2,
+        "dusmuyor": 1,
+        "hic bir sey gelmiyor": 3,
+        "hicbir sey gelmiyor": 3,
+        "bos donuyor": 2,
+        "slave": 1,
+        "cevap": 1
+      },
+      "script": "Önce sırayla eleyelim: slave adresi doğru mu, baud ve parite iki tarafta aynı mı, A ve B hattı yerinde mi? Ardından lojik analizörle hattı dinle. Master'ın isteği hatta görünüyorsa sorun slave'de, görünmüyorsa master'ın sürücüsünde ya da DE pininde.",
+      "steps": [
+        "# 1) Slave adresi ve seri ayarları iki tarafta aynı mı?",
+        "mbpoll -m rtu -a 1 -b 19200 -P even -t 3 -r 1 -c 2 /dev/ttyUSB0",
+        "# 2) Hatta istek gidiyor mu? Lojik analizör: CH0 = RO çıkışı",
+        "# 3) Gidiyorsa slave tarafında DE/RE ve RX kesmesini kontrol et"
+      ],
+      "warning": "Timeout'u körlemesine 5 saniyeye çıkarmak sorunu çözmez, sadece gizler."
+    },
+    {
+      "clip_id": "CRC_ERROR_01",
+      "category": "iletisim",
+      "title": "CRC hatası / bozuk çerçeve",
+      "keywords": {
+        "crc": 5,
+        "checksum": 4,
+        "bozuk cerceve": 4,
+        "bozuk paket": 4,
+        "cerceve bozuk": 4,
+        "paket bozuk": 3,
+        "invalid frame": 4,
+        "corrupt": 3,
+        "bozuk geliyor": 2,
+        "bazen": 1,
+        "arada bir": 2
+      },
+      "script": "CRC hatası, çerçevenin yolda bozulduğunu söyler. Üç şüpheli var: iki tarafın baud ya da parite ayarı farklı, hatta gürültü ya da yansıma var, ya da CRC'nin bayt sırası ters yazılmış. Modbus'ta CRC'nin önce düşük baytı gönderilir.",
+      "steps": [
+        "# Çerçevenin CRC'sini elle doğrula (düşük bayt önce):",
+        "python3 -c \"from src.frame import crc16; print(hex(crc16(bytes.fromhex('010300000001'))))\"",
+        "# Beklenen: 0xa84 → hatta 84 0A sırasıyla görünmeli",
+        "# Hep bozuksa: parite/baud; arada bir bozuksa: sonlandırma ve topraklama"
+      ],
+      "warning": "Arada bir gelen CRC hatası normaldir; master yeniden denemeli. Sürekli geliyorsa ayar ya da kablo sorunu var."
+    },
+    {
+      "clip_id": "TERMINATION_01",
+      "category": "fiziksel-hat",
+      "title": "Uzun hatta sonlandırma ve bias dirençleri",
+      "keywords": {
+        "sonlandirma": 5,
+        "terminasyon": 5,
+        "termination": 5,
+        "120 ohm": 5,
+        "120ohm": 5,
+        "yansima": 4,
+        "bias": 4,
+        "failsafe": 4,
+        "fail safe": 4,
+        "uzun kablo": 3,
+        "uzun hat": 3,
+        "kablo uzayinca": 3,
+        "metre": 1,
+        "pull up": 2
+      },
+      "script": "RS-485 bir iletim hattıdır. Hattın iki ucuna, ve yalnızca iki ucuna, 120 ohm koy. Hat boştayken A ile B arasında en az 200 milivolt olsun diye de bir noktadan bias dirençleri ekle. Modüllerin üstündeki dirençleri saymayı unutma; dört modülde dört tane 120 ohm, hattı çökertir.",
+      "steps": [
+        "# Güç kapalıyken A–B arası ölçüm: iki sonlandırma ≈ 60 Ω olmalı",
+        "# 30 Ω civarı → fazladan sonlandırma var, modüldeki R7'yi sök",
+        "# Boşta A–B ≥ 200 mV için: A→5V ve B→GND, 560 Ω bias (tek noktadan)"
+      ],
+      "warning": "Sonlandırmayı her cihaza koymak en yaygın hatadır."
+    },
+    {
+      "clip_id": "AB_POLARITY_01",
+      "category": "fiziksel-hat",
+      "title": "A/B kabloları ters bağlı",
+      "keywords": {
+        "a b ters": 5,
+        "ters bagla": 4,
+        "kablolar ters": 5,
+        "polarite": 4,
+        "polarity": 4,
+        "d+ d-": 4,
+        "hep ff": 3,
+        "0xff": 2,
+        "cop karakter": 3,
+        "anlamsiz veri": 3,
+        "sacma veri": 3,
+        "ters": 1
+      },
+      "script": "Üreticiler A ve B etiketini farklı kullanır; birinin A'sı diğerinin B'sidir. Çöp baytlar ya da hep FF görüyorsan önce iki teli yer değiştir. Bu, en ucuz ve en hızlı testtir.",
+      "steps": [
+        "# Boşta hattı ölç: A–B gerilimi pozitif mi (bias varsa +200 mV üstü)?",
+        "# Negatifse bir cihazda A/B ters → iki teli yer değiştir",
+        "# Sonra tek istek gönder ve cevabın CRC'sine bak"
+      ],
+      "warning": "Bazı modüllerde D+ = B'dir. Etikete değil, ölçüme güven."
+    },
+    {
+      "clip_id": "DE_RE_TIMING_01",
+      "category": "fiziksel-hat",
+      "title": "DE/RE yön kontrolü: son bayt kesiliyor",
+      "keywords": {
+        "de pin": 5,
+        "re pin": 4,
+        "yon kontrol": 4,
+        "direction": 3,
+        "son bayt": 5,
+        "son byte": 5,
+        "son karakter": 4,
+        "kesiliyor": 3,
+        "yarim geliyor": 3,
+        "eksik bayt": 3,
+        "tx complete": 4,
+        "transmit complete": 4,
+        "kendi gonderdigimi": 3,
+        "echo": 3,
+        "eko": 3,
+        "de re pin": 5,
+        "de re yon": 5,
+        "de ve re": 5,
+        "de re kontrol": 5,
+        "de re hatti": 5,
+        "max485 de": 4,
+        "max3485 de": 4
+      },
+      "script": "UART'a son baytı yazdığın an, bayt hâlâ kaydırıcıda çıkmaktadır. DE pinini o an indirirsen son bayt yarıda kesilir. DE'yi ancak TC, yani iletim tamamlandı bayrağı kalktıktan sonra bırak. Ya da donanım DE özelliğini kullan, iş kendiliğinden çözülür.",
+      "steps": [
+        "HAL_GPIO_WritePin(DE_GPIO_Port, DE_Pin, GPIO_PIN_SET);",
+        "HAL_UART_Transmit(&huart1, buf, len, 100);",
+        "while (!__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TC)) {}",
+        "HAL_GPIO_WritePin(DE_GPIO_Port, DE_Pin, GPIO_PIN_RESET);",
+        "# Alternatif: CubeMX → USART1 → Hardware Flow Control (RS485) = DE"
+      ],
+      "warning": "TXE değil TC bayrağını bekle: TXE yalnızca tamponun boşaldığını söyler, baytın hattan çıktığını değil."
+    },
+    {
+      "clip_id": "FRAME_GAP_01",
+      "category": "protokol",
+      "title": "3,5 karakter sessizlik: çerçeveler birleşiyor ya da bölünüyor",
+      "keywords": {
+        "3.5 karakter": 5,
+        "3 5 karakter": 5,
+        "t3.5": 5,
+        "t1.5": 5,
+        "sessizlik": 4,
+        "silent interval": 4,
+        "inter frame": 4,
+        "frame gap": 5,
+        "cerceveler birlesiyor": 5,
+        "birlesiyor": 3,
+        "bolunuyor": 3,
+        "ikiye bolunuyor": 4,
+        "cerceve sonu": 4,
+        "idle line": 4,
+        "idle": 2
+      },
+      "script": "Modbus RTU'da çerçeveyi bitiren şey, 3,5 karakterlik sessizliktir. 19200 baud'da bu yaklaşık 1,8 milisaniyedir, 19200'ün üstündeyse sabit 1,75 milisaniye. Bayt bayt kesmeyle beklemek yerine UART'ın IDLE kesmesini ve DMA'yı kullan; çerçeve sonunu donanım yakalar.",
+      "steps": [
+        "# 11 bit/karakter (8E1): t3.5 = 3.5 × 11 / 19200 ≈ 2.0 ms",
+        "HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx, sizeof rx);",
+        "void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *h, uint16_t n) { frame_ready(rx, n); }",
+        "# Linux tarafında: FTDI latency_timer=1 yap, yoksa paketler 16 ms gruplanır"
+      ],
+      "warning": "USB-RS485 dönüştürücüde zaman damgaları milisaniye düzeyinde kayar; çerçeve sınırını USB tarafında ölçmeye çalışma."
+    },
+    {
+      "clip_id": "EXC_ILLEGAL_FUNC_01",
+      "category": "protokol",
+      "title": "Exception 01: fonksiyon kodu desteklenmiyor",
+      "keywords": {
+        "illegal function": 6,
+        "exception 01": 6,
+        "exception 1": 5,
+        "istisna 01": 5,
+        "fonksiyon kodu desteklenmiyor": 6,
+        "desteklenmeyen fonksiyon": 5,
+        "function code": 3,
+        "fonksiyon kodu": 3
+      },
+      "script": "Slave sana 'bu fonksiyonu bilmiyorum' diyor. Çoğu zaman holding register okumak için 03 yerine input register okuyan 04'ü gönderiyorsun, ya da tersi. Cihazın kılavuzunda hangi fonksiyonları desteklediğine bak.",
+      "steps": [
+        "# Cevap: 01 81 01 ... → fonksiyon 0x01|0x80, exception kodu 01",
+        "# 03 = holding register oku, 04 = input register oku, 06 = tek yaz, 16 = çoklu yaz",
+        "mbpoll -m rtu -a 1 -t 4 -r 1 -c 1 /dev/ttyUSB0   # 4 = holding (03)"
+      ],
+      "warning": "Exception cevabı aslında iyi haberdir: hat, baud ve adres doğru, slave seni duyuyor."
+    },
+    {
+      "clip_id": "EXC_ILLEGAL_ADDR_01",
+      "category": "protokol",
+      "title": "Exception 02/03: register adresi veya değer geçersiz (40001 karmaşası)",
+      "keywords": {
+        "illegal data address": 6,
+        "illegal address": 6,
+        "exception 02": 6,
+        "exception 2": 5,
+        "exception 03": 6,
+        "exception 3": 5,
+        "illegal data value": 6,
+        "40001": 5,
+        "30001": 5,
+        "offset": 3,
+        "bir kaydirma": 4,
+        "register adresi": 4,
+        "yanlis register": 4,
+        "adres hatasi": 4,
+        "bir fazla": 3
+      },
+      "script": "40001 bir gösterimdir, adres değil. Holding register 40001, protokolde 0 numaralı adrestir. Kılavuzda 40001 yazıyorsa isteğe 0 yaz. Adres doğruysa bu kez okumak istediğin register sayısını aşmış olabilirsin; exception 03 de bunu söyler.",
+      "steps": [
+        "# Kılavuz: 40001 → protokol adresi 0 ; 40010 → 9",
+        "# İstek: 01 03 00 00 00 01 84 0A (adres 0, 1 register)",
+        "# Exception 02 → adres aralığı dışı, 03 → sayı/değer geçersiz"
+      ],
+      "warning": "Bazı kütüphaneler (ör. mbpoll -r) 1 tabanlıdır, bazıları (pymodbus) 0 tabanlıdır."
+    },
+    {
+      "clip_id": "EXC_SLAVE_FAIL_01",
+      "category": "protokol",
+      "title": "Exception 04/06: slave arızalı ya da meşgul",
+      "keywords": {
+        "exception 04": 6,
+        "exception 4": 5,
+        "exception 06": 6,
+        "exception 6": 5,
+        "slave device failure": 6,
+        "device busy": 5,
+        "slave busy": 5,
+        "mesgul": 3,
+        "server failure": 5
+      },
+      "script": "Slave isteği anladı ama yerine getiremedi. 04, cihaz içinde bir hata oluştuğunu, 06 ise cihazın meşgul olduğunu söyler. Hemen tekrar sorma; biraz bekleyip yeniden dene ve slave'in kendi hata kaydına bak.",
+      "steps": [
+        "# 06 (busy): geri çekilerek yeniden dene, ör. 50 ms → 100 ms → 200 ms",
+        "# 04 (failure): slave firmware loguna / sensör bağlantısına bak",
+        "# Kendi slave'inse: işleyicide uzun blokajlı kod var mı?"
+      ],
+      "warning": "Busy cevabını sonsuz döngüde tekrar sormak hattı kilitler."
+    },
+    {
+      "clip_id": "BYTE_ORDER_01",
+      "category": "veri",
+      "title": "Float/32-bit değer saçma çıkıyor: bayt ve word sırası",
+      "keywords": {
+        "float": 4,
+        "32 bit": 4,
+        "32-bit": 4,
+        "word swap": 5,
+        "byte swap": 5,
+        "endian": 5,
+        "big endian": 5,
+        "little endian": 5,
+        "bayt sirasi": 5,
+        "byte sirasi": 5,
+        "word sirasi": 5,
+        "deger sacma": 4,
+        "sacma deger": 4,
+        "absurt deger": 3,
+        "1e-": 2,
+        "deger yanlis": 2,
+        "iki register": 3
+      },
+      "script": "Modbus bir register içinde büyük uç kullanır, ama iki register'ı hangi sırayla birleştireceğini standart söylemez. Değer saçmaysa dört kombinasyonu dene: ABCD, CDAB, BADC, DCBA. Biri mantıklı çıkar; cihaz kılavuzu da genelde 'word swap' diye geçer.",
+      "steps": [
+        "import struct",
+        "regs = [0x4148, 0x0000]  # 12.5 bekleniyor",
+        "struct.unpack('>f', struct.pack('>HH', *regs))       # ABCD",
+        "struct.unpack('>f', struct.pack('>HH', *regs[::-1])) # CDAB"
+      ],
+      "warning": "Önce 16-bit tek bir register ile test et; o doğruysa sorun yalnızca birleştirme sırasıdır."
+    },
+    {
+      "clip_id": "PARITY_CONFIG_01",
+      "category": "konfigurasyon",
+      "title": "Parite ayarı: 8E1 mi 8N1 mi? (STM32'de 9 bit tuzağı)",
+      "keywords": {
+        "parite": 5,
+        "parity": 5,
+        "8e1": 5,
+        "8n1": 5,
+        "8n2": 5,
+        "even": 3,
+        "stop bit": 4,
+        "word length": 5,
+        "9 bit": 4,
+        "wordlength": 5
+      },
+      "script": "Modbus RTU'nun varsayılanı 8 veri biti, çift parite, 1 stop bittir. STM32'de bir tuzak var: parite açıkken Word Length 9 bit seçilmelidir, çünkü parite biti de bu sayıya dahildir. 8 bit seçersen 7 veri biti gönderirsin.",
+      "steps": [
+        "huart1.Init.WordLength = UART_WORDLENGTH_9B;  // 8 veri + parite",
+        "huart1.Init.Parity     = UART_PARITY_EVEN;",
+        "huart1.Init.StopBits   = UART_STOPBITS_1;",
+        "# Parite yoksa (8N1) standart 2 stop bit ister: 8N2"
+      ],
+      "warning": "Parite kapatıyorsan standart, 2 stop bit kullanmanı ister."
+    },
+    {
+      "clip_id": "BAUD_CLOCK_01",
+      "category": "konfigurasyon",
+      "title": "Seri monitörde garip karakterler: baud ve saat ayarı",
+      "keywords": {
+        "baud": 3,
+        "baudrate": 4,
+        "baud rate": 4,
+        "garip karakter": 5,
+        "anlamsiz karakter": 5,
+        "bozuk karakter": 4,
+        "seri monitor": 3,
+        "hse": 4,
+        "hsi": 4,
+        "saat ayari": 4,
+        "clock": 3,
+        "pll": 4,
+        "kristal": 3
+      },
+      "script": "Garip karakter görüyorsan iki tarafın bit süresi tutmuyor. Önce iki tarafın baud değerini karşılaştır. Aynıysa STM32'nin saatine bak: CubeMX'te HSE seçip kartta kristal yoksa ya da PLL ayarı yanlışsa UART başka bir hızda çalışır.",
+      "steps": [
+        "# Lojik analizörde en kısa darbenin süresini ölç: 19200 baud = 52 µs",
+        "# Farklıysa: CubeMX → RCC → HSE 'Crystal' mi 'Bypass (ST-Link MCO)' mı?",
+        "# Nucleo'da HSE genelde ST-Link'ten 8 MHz MCO ile gelir"
+      ],
+      "warning": "%2'den büyük saat sapması, ölçüm cihazı düzgün gösterse bile UART'ı bozar."
+    },
+    {
+      "clip_id": "ID_CONFLICT_01",
+      "category": "konfigurasyon",
+      "title": "İki cihaz aynı slave adresinde / iki master hatta",
+      "keywords": {
+        "ayni adres": 5,
+        "ayni slave id": 5,
+        "ayni id": 4,
+        "adres cakismasi": 5,
+        "id cakismasi": 5,
+        "iki master": 5,
+        "multi master": 5,
+        "carpisma": 4,
+        "collision": 4,
+        "ikisi birden cevap": 5,
+        "bus contention": 4,
+        "ayni slave adres": 5,
+        "ayni slave": 4
+      },
+      "script": "Hatta her slave adresi tek olmalı ve konuşmayı yalnızca bir master başlatmalı. İki cihaz aynı adrese cevap verirse sürücüler çarpışır ve CRC'si bozuk karmakarışık cevaplar alırsın. Cihazları tek tek hatta bağlayıp adreslerini doğrula.",
+      "steps": [
+        "# Hatta tek cihaz bırak, 1..247 arası tara:",
+        "for id in $(seq 1 247); do mbpoll -m rtu -a $id -t 3 -r 1 -c 1 -1 /dev/ttyUSB0 2>/dev/null | grep -q Read && echo \"bulundu: $id\"; done",
+        "# Adres 0 yayın (broadcast) adresidir: cevap dönmez"
+      ],
+      "warning": "Broadcast (adres 0) ile okuma yapılmaz; slave'ler cevap vermez."
+    },
+    {
+      "clip_id": "HARDFAULT_01",
+      "category": "stm32",
+      "title": "STM32 HardFault'a düştü",
+      "keywords": {
+        "hardfault": 6,
+        "hard fault": 6,
+        "hardfault handler": 6,
+        "kilitleniyor": 3,
+        "donuyor": 2,
+        "takiliyor kart": 2,
+        "stack overflow": 4,
+        "yigin tasmasi": 4,
+        "null pointer": 4,
+        "busfault": 5,
+        "usagefault": 5
+      },
+      "script": "HardFault'ta panik yapma, iz bırakır. Hata ayıklayıcıda CFSR yazmacına ve yığındaki PC değerine bak; PC seni hatalı satıra götürür. En sık sebepler: yığın taşması, boş işaretçi ve hizasız erişim.",
+      "steps": [
+        "# GDB/CubeIDE: HardFault_Handler'da dur",
+        "p/x *(uint32_t*)0xE000ED28   # CFSR",
+        "# Yığından PC: SP+24 adresindeki değer → addr2line -e build/app.elf 0x0800xxxx",
+        "# Stack boyutunu artır: linker'da _Min_Stack_Size = 0x800"
+      ],
+      "warning": "Kesmede (ISR) printf ya da HAL_Delay çağırmak HardFault ve kilitlenmenin klasik sebebidir."
+    },
+    {
+      "clip_id": "UART_RX_STUCK_01",
+      "category": "stm32",
+      "title": "UART alımı bir kez çalışıp duruyor (overrun / ORE)",
+      "keywords": {
+        "receive_it": 5,
+        "receive it": 4,
+        "hal_uart_receive": 5,
+        "rxcpltcallback": 5,
+        "rx callback": 4,
+        "bir kez calisip": 5,
+        "bir kere calisiyor": 5,
+        "ilk mesajdan sonra": 4,
+        "overrun": 5,
+        "ore": 2,
+        "alim duruyor": 5,
+        "alim durdu": 5,
+        "rx durdu": 4,
+        "kesme gelmiyor": 4
+      },
+      "script": "HAL_UART_Receive_IT tek seferliktir: callback içinde yeniden başlatmazsan bir daha bayt almazsın. İkinci yaygın sebep overrun, yani ORE bayrağı. Bir bayt okunmadan yenisi gelirse UART durur. Hata callback'inde bayrağı temizleyip alımı yeniden başlat.",
+      "steps": [
+        "void HAL_UART_RxCpltCallback(UART_HandleTypeDef *h) {",
+        "  push(rx_byte); HAL_UART_Receive_IT(h, &rx_byte, 1);  // yeniden kur",
+        "}",
+        "void HAL_UART_ErrorCallback(UART_HandleTypeDef *h) { __HAL_UART_CLEAR_OREFLAG(h); HAL_UART_Receive_IT(h, &rx_byte, 1); }"
+      ],
+      "warning": "Kalıcı çözüm DMA + IDLE kesmesidir; bayt bayt kesme 115200 baud'da yetişmeyebilir."
+    },
+    {
+      "clip_id": "STLINK_CONNECT_01",
+      "category": "stm32",
+      "title": "ST-Link karta bağlanamıyor / yükleme yapılamıyor",
+      "keywords": {
+        "st-link": 4,
+        "st link": 4,
+        "stlink": 4,
+        "no target": 5,
+        "target not found": 5,
+        "baglanamiyor": 3,
+        "yukleyemiyorum": 4,
+        "flash edemiyorum": 5,
+        "kart gorunmuyor": 4,
+        "connect under reset": 5,
+        "swd": 3,
+        "openocd": 3,
+        "boot0": 4
+      },
+      "script": "Kart görünmüyorsa çoğu zaman yazılımın SWD pinlerini başka bir işe atamıştır, ya da çip derin uykudadır. Reset tuşunu basılı tutarak 'connect under reset' ile bağlan, sonra tüm flash'ı sil. CubeMX'te SYS → Debug: Serial Wire seçmeyi unutma.",
+      "steps": [
+        "st-flash --connect-under-reset erase",
+        "openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c 'reset_config srst_only connect_assert_srst' -c init -c 'reset halt'",
+        "# CubeMX: SYS → Debug = Serial Wire (PA13/PA14 serbest kalsın)"
+      ],
+      "warning": "PA13/PA14'ü GPIO yaparsan bir sonraki yüklemede kartı yine bu yöntemle kurtarman gerekir."
+    },
+    {
+      "clip_id": "PRINTF_01",
+      "category": "stm32",
+      "title": "printf hiçbir şey basmıyor",
+      "keywords": {
+        "printf": 5,
+        "_write": 5,
+        "retarget": 5,
+        "debug cikti": 3,
+        "konsola yazmiyor": 4,
+        "ekrana yazmiyor": 3,
+        "float yazmiyor": 4,
+        "u_printf_float": 5,
+        "printf float": 5,
+        "swo": 4,
+        "itm": 4
+      },
+      "script": "STM32'de printf'in nereye yazacağını sen söylemelisin: _write fonksiyonunu UART'a yönlendir. Nucleo'da ST-Link'in sanal COM portu USART2'dir. Float basılmıyorsa linker'a -u _printf_float ekle. Satır sonu da önemlidir: tampon ancak \\n gelince boşalır.",
+      "steps": [
+        "int _write(int f, char *p, int n) { HAL_UART_Transmit(&huart2, (uint8_t*)p, n, HAL_MAX_DELAY); return n; }",
+        "# Float için: LDFLAGS += -u _printf_float",
+        "screen /dev/tty.usbmodem* 115200"
+      ],
+      "warning": "Modbus'u USART1'de, printf'i USART2'de tut. İkisi aynı UART'ı paylaşırsa çerçeveler bozulur."
+    },
+    {
+      "clip_id": "FALLBACK_01",
+      "category": "fallback",
+      "title": "Bunu çözemem, ama nereden başlayacağını söyleyebilirim",
+      "keywords": {},
+      "script": "Bu soru Modbus RTU, RS-485 ya da STM32 arızalarıyla ilgili görünmüyor, ya da güvenle tek bir klip seçemedim. Sorunu belirtisiyle yaz: ne gönderiyorsun, ne geliyor, hata kodu ne? Hattan yakaladığın çerçeveyi hex olarak yapıştırırsan CRC'sini kontrol edip çözebilirim.",
+      "steps": [
+        "# Örnek iyi soru: 'Slave 3 cevap vermiyor, 19200 8E1, timeout alıyorum'",
+        "# Ya da çerçeveyi yapıştır: 01 83 02 C0 F1"
+      ],
+      "warning": "Talimat değiştirme, başka sistemlere saldırı ya da konu dışı isteklerde bu klip oynar."
+    }
+  ]
+}
