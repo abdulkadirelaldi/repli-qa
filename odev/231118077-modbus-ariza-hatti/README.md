@@ -7,8 +7,7 @@
 Bu alanda kullanıcının elinde çoğu zaman kanıt vardır: hattan yakalanmış bir çerçeve. Bu yüzden router, LLM'den ve
 anahtar kelimelerden önce çerçevenin **CRC'sini hesaplar ve exception kodunu çözer**.
 
-Ayrıntılar için [SPEC.md](SPEC.md), ölçümler için [eval_report.md](eval_report.md) ve
-[eval_llm_report.md](eval_llm_report.md).
+Ayrıntılar için [SPEC.md](SPEC.md), ölçümler için [eval_report.md](eval_report.md).
 
 **🌐 Canlı:** https://abdulkadirelaldi.github.io/repli-qa/odev/231118077-modbus-ariza-hatti/
 
@@ -23,10 +22,15 @@ python3 -m unittest discover -s tests
 - Terminalden tek soru: `python3 src/router.py "01 83 02 C0 F1"`
 - JS ↔ Python eşleşme testi (Node 18+): `node tests/parity.mjs`
 - İsteğe bağlı LLM katmanı ve diferansiyel eval: `cp .env.example .env` → anahtarı yaz → `python3 eval_llm.py`
+  (iki modeli yalnız-LLM ve hibrit modda karşılaştırıp `eval_llm_report.md` üretir; anahtar olmadan çalışmaz,
+  bu teslimde rapor eklenmedi — CI ve eval tamamen deterministik moddadır)
 - CI ön-değerlendirmesi: `python3 ../../.github/scripts/evaluate_pr.py --dir .`
 
 ## Demo Video
-- Demo video linki: *(60–90 sn video buraya eklenecek)*
+- **Demo video (80 sn):** https://abdulkadirelaldi.github.io/repli-qa/odev/231118077-modbus-ariza-hatti/demo/demo.mp4
+  (dosya: [`demo/demo.mp4`](demo/demo.mp4)). İçerik: düz soru → osiloskop bekleme döngüsü → timeout klibi;
+  `01 83 02 C0 F1` → exception 02 çözümü; bozuk CRC'li çerçeve; prompt injection → guard; ölçüm özeti.
+  Video `tools/make_demo.py` ile üretildi: sayfa gerçek Chrome'da Playwright ile sürülüp kaydedildi, anlatım TR seslendirme.
 
 ## Örnek: Çerçeve Katmanı
 ```text
@@ -49,6 +53,8 @@ web/router.js           router.py + frame.py'nin tarayıcı eşleniği (LLM'siz)
 web/app.js · style.css  Osiloskoplu bekleme döngüsü + klip oynatıcı + "Neden seçildi?"
 clips/                  18 seslendirmeli arıza klibi + WAIT_LOOP.mp4 (tools/make_clips.py üretir)
 tools/make_clips.py     Klip üretici: katalogdaki metinden TR seslendirme + terminal/osiloskop animasyonu
+tools/make_demo.py      Demo video üretici: Playwright ile gerçek sayfa kaydı + anlatım + ölçüm kartı
+demo/demo.mp4           80 sn demo video
 tests/golden_eval.json  38 soruluk altın set (normal / boundary / adversarial / repeat)
 tests/holdout_eval.json 14 soruluk, ayar yapılmamış set
 tests/test_router.py    29 birim testi
@@ -93,5 +99,7 @@ GitHub Pages yalnızca statik dosya sunar. Bu yüzden sayfa seçimi tarayıcıda
      durumdaki davranışı `eval_llm_report.md`'de ölçüldü.
   5. Katalog altın sete bakılarak ayarlandığı için %100 skorun iyimser olduğu baştan kabul edildi; holdout seti
      ayardan **önce** yazılıp kilitlendi (sonuç %71,4; hataların hepsi yanlış klip değil, güvenli fallback).
-  6. Klip üreticisinin ilk sürümünde uyarı satırındaki "⚠" simgesi seçilen fontta olmadığı için videoda boş kutu olarak
+  6. Demo videonun ilk denemesinde sayfa cevap gelir gelmez aşağı kaydırıldığı için klip videosu kadraja hiç girmiyordu
+     ve ölçüm kartında emoji/markdown işaretleri bozuk çıkıyordu; kareler tek tek incelenip kayıt akışı ve metin temizliği düzeltildi.
+  7. Klip üreticisinin ilk sürümünde uyarı satırındaki "⚠" simgesi seçilen fontta olmadığı için videoda boş kutu olarak
      çıkıyordu; kareleri tek tek kontrol ederken fark edildi ve "Dikkat:" önekiyle değiştirildi.
