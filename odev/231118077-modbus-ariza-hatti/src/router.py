@@ -24,7 +24,7 @@ import frame as frame_layer  # noqa: E402
 CATALOG_PATH = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
 FALLBACK_ID = "FALLBACK_01"
 MIN_SCORE = 3  # Bu skorun altı "emin değilim" sayılır.
-DEFAULT_MODEL = "qwen/qwen-2.5-7b-instruct:free"
+DEFAULT_MODEL = "google/gemma-4-31b-it:free"
 
 _TR_MAP = str.maketrans({
     "ı": "i", "İ": "i", "I": "i", "ş": "s", "Ş": "s", "ğ": "g", "Ğ": "g",
@@ -114,13 +114,16 @@ def parse_llm_answer(text: str) -> str | None:
     return None
 
 
-def call_llm(query: str, model: str, key: str, timeout_s: float) -> str:
-    """OpenRouter'a tek bir istek atar ve ham cevap metnini döner (hata olursa istisna fırlatır)."""
+def call_llm(query: str, model: str, key: str, timeout_s: float, max_tokens: int | None = None) -> str:
+    """OpenRouter'a tek bir istek atar ve ham cevap metnini döner (hata olursa istisna fırlatır).
+
+    Düşünen (reasoning) modeller önce düşünce metni ürettiği için `LLM_MAX_TOKENS` büyütülmelidir.
+    """
     body = json.dumps({
         "model": model,
         "messages": [{"role": "user", "content": build_prompt(query)}],
         "temperature": 0,
-        "max_tokens": 16,
+        "max_tokens": max_tokens or int(os.getenv("LLM_MAX_TOKENS", "16")),
     }).encode()
     req = urllib.request.Request(
         "https://openrouter.ai/api/v1/chat/completions", data=body,

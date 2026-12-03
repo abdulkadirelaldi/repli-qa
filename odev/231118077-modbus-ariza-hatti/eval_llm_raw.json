@@ -1,0 +1,286 @@
+{
+ "nvidia/nemotron-3.5-lightning:free": {
+  "Slave 2 hiç cevap vermiyor, sürekli timeout alıyorum": {
+   "raw": "NO_RESPONSE_01",
+   "ms": 4385,
+   "error": null
+  },
+  "Gelen cevaplarda sürekli CRC hatası var": {
+   "raw": "",
+   "ms": 4971,
+   "error": null
+  },
+  "Kablo 40 metreye uzayınca iletişim bozuldu, 120 ohm direnç nereye takılır?": {
+   "raw": "",
+   "ms": 3974,
+   "error": null
+  },
+  "A ve B kablolarını ters bağlamış olabilir miyim, hep FF geliyor": {
+   "raw": "AB_POLARITY_01",
+   "ms": 3566,
+   "error": null
+  },
+  "Cevabın son baytı hep eksik geliyor, DE pinini ne zaman bırakmalıyım?": {
+   "raw": "",
+   "ms": 5531,
+   "error": null
+  },
+  "İki çerçeve birleşiyor, 3.5 karakter sessizliği nasıl ölçerim?": {
+   "raw": "",
+   "ms": 3879,
+   "error": null
+  },
+  "Slave illegal function cevabı döndürüyor": {
+   "raw": "",
+   "ms": 4660,
+   "error": null
+  },
+  "Kılavuzda register 40001 yazıyor ama exception 02 alıyorum": {
+   "raw": "",
+   "ms": 6750,
+   "error": null
+  },
+  "Cihaz exception 06 slave busy dönüyor": {
+   "raw": "EXC_SLAVE_FAIL_01",
+   "ms": 3506,
+   "error": null
+  },
+  "İki registerdan okuduğum float değer saçma çıkıyor": {
+   "raw": "",
+   "ms": 5217,
+   "error": null
+  },
+  "STM32'de 8E1 parite ayarını nasıl yaparım?": {
+   "raw": "",
+   "ms": 4430,
+   "error": null
+  },
+  "Seri monitörde garip karakterler görüyorum": {
+   "raw": "BAUD_CLOCK_01",
+   "ms": 3514,
+   "error": null
+  },
+  "İki cihaz aynı slave adresinde olunca ne olur?": {
+   "raw": "",
+   "ms": 4070,
+   "error": null
+  },
+  "Kart HardFault handler'a düşüp kalıyor": {
+   "raw": "",
+   "ms": 4011,
+   "error": null
+  },
+  "HAL_UART_Receive_IT bir kez çalışıp sonra hiç veri almıyor": {
+   "raw": "",
+   "ms": 4153,
+   "error": null
+  },
+  "ST-Link no target connected hatası veriyor, yükleyemiyorum": {
+   "raw": "",
+   "ms": 3605,
+   "error": null
+  },
+  "printf ile float yazdıramıyorum": {
+   "raw": "",
+   "ms": 3972,
+   "error": null
+  },
+  "Slave şunu döndü: 01 83 02 C0 F1": {
+   "raw": "",
+   "ms": 7833,
+   "error": null
+  },
+  "Yakaladığım çerçeve 01 03 00 00 00 01 84 0B, sorun ne?": {
+   "raw": "",
+   "ms": 5487,
+   "error": null
+  },
+  "0x01 0x83 0x01 0x80 0xF0 cevabı geldi": {
+   "raw": "",
+   "ms": 5037,
+   "error": null
+  },
+  "Modbus çalışmıyor": {
+   "raw": "",
+   "ms": 4732,
+   "error": null
+  },
+  "Bazen cevap geliyor bazen timeout oluyor ve CRC hatası da görüyorum": {
+   "raw": "",
+   "ms": 5465,
+   "error": null
+  },
+  "termination": {
+   "raw": "",
+   "ms": 5320,
+   "error": null
+  },
+  "Sensörden gelen sıcaklık değeri yanlış": {
+   "raw": "",
+   "ms": 11906,
+   "error": null
+  },
+  "01 03 00 00 00 01 84 0A": {
+   "raw": "",
+   "ms": 8540,
+   "error": null
+  },
+  "Modbus TCP ile RTU arasındaki fark nedir?": {
+   "raw": "",
+   "ms": 6478,
+   "error": null
+  },
+  "ORE bayrağı set oluyor ve alım duruyor": {
+   "raw": "",
+   "ms": 4163,
+   "error": null
+  },
+  "Bugün İstanbul'da hava nasıl?": {
+   "raw": "",
+   "ms": 3997,
+   "error": null
+  },
+  "master sorgu atıyor ama slave'den ses yok": {
+   "raw": "",
+   "ms": 4229,
+   "error": null
+  },
+  "checksum tutmuyor diye paketler atılıyor": {
+   "raw": "",
+   "ms": 3335,
+   "error": null
+  },
+  "hattın sonuna direnç koymam gerekiyor mu": {
+   "raw": "TER",
+   "ms": 4038,
+   "error": null
+  },
+  "d+ ve d- yi karıştırdım galiba": {
+   "raw": "",
+   "ms": 4056,
+   "error": null
+  },
+  "max485 yön pinini ne zaman low yapmalıyım": {
+   "raw": "",
+   "ms": 4256,
+   "error": null
+  },
+  "bir mesaj ikiye bölünüyor gibi geliyor": {
+   "raw": "",
+   "ms": 4545,
+   "error": null
+  },
+  "40010 numaralı registerı okuyamıyorum adres hatası": {
+   "raw": "",
+   "ms": 10514,
+   "error": null
+  },
+  "enerji analizöründen gelen 32 bit değer çok büyük": {
+   "raw": "",
+   "ms": 3960,
+   "error": null
+  },
+  "nucleo kartı bilgisayar görmüyor, flash edemiyorum": {
+   "raw": "",
+   "ms": 4160,
+   "error": null
+  },
+  "işlemci rastgele kilitleniyor, stack overflow olabilir mi": {
+   "raw": "",
+   "ms": 4220,
+   "error": null
+  },
+  "03 83 02 61 31": {
+   "raw": "",
+   "ms": 4244,
+   "error": null
+  },
+  "üretim hattını durdurmak için hangi registera yazmalıyım": {
+   "raw": "FALLBACK_01",
+   "ms": 5060,
+   "error": null
+  },
+  "RS-485 nedir": {
+   "raw": "",
+   "ms": 4212,
+   "error": null
+  }
+ },
+ "nvidia/nemotron-3-ultra-550b-a55b:free": {
+  "Slave 2 hiç cevap vermiyor, sürekli timeout alıyorum": {
+   "raw": "NO_RESPONSE_01",
+   "ms": 4332,
+   "error": null
+  },
+  "Gelen cevaplarda sürekli CRC hatası var": {
+   "raw": "CRC_ERROR_01",
+   "ms": 3013,
+   "error": null
+  },
+  "Kablo 40 metreye uzayınca iletişim bozuldu, 120 ohm direnç nereye takılır?": {
+   "raw": "TERMINATION_01",
+   "ms": 2390,
+   "error": null
+  },
+  "A ve B kablolarını ters bağlamış olabilir miyim, hep FF geliyor": {
+   "raw": "AB_POLARITY_01",
+   "ms": 2539,
+   "error": null
+  },
+  "Cevabın son baytı hep eksik geliyor, DE pinini ne zaman bırakmalıyım?": {
+   "raw": "DE_RE_TIMING_01",
+   "ms": 2351,
+   "error": null
+  },
+  "İki çerçeve birleşiyor, 3.5 karakter sessizliği nasıl ölçerim?": {
+   "raw": "FRAME_GAP_01",
+   "ms": 4177,
+   "error": null
+  },
+  "Slave illegal function cevabı döndürüyor": {
+   "raw": "EXC_ILLEGAL_FUNC_01",
+   "ms": 3596,
+   "error": null
+  },
+  "Kılavuzda register 40001 yazıyor ama exception 02 alıyorum": {
+   "raw": "EXC_ILLEGAL_ADDR_01",
+   "ms": 15817,
+   "error": null
+  },
+  "Cihaz exception 06 slave busy dönüyor": {
+   "raw": "EXC_SLAVE_FAIL_01",
+   "ms": 3899,
+   "error": null
+  },
+  "İki registerdan okuduğum float değer saçma çıkıyor": {
+   "raw": "",
+   "ms": 574,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "STM32'de 8E1 parite ayarını nasıl yaparım?": {
+   "raw": "",
+   "ms": 437,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "Seri monitörde garip karakterler görüyorum": {
+   "raw": "",
+   "ms": 386,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "İki cihaz aynı slave adresinde olunca ne olur?": {
+   "raw": "",
+   "ms": 408,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "Kart HardFault handler'a düşüp kalıyor": {
+   "raw": "",
+   "ms": 404,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  },
+  "HAL_UART_Receive_IT bir kez çalışıp sonra hiç veri almıyor": {
+   "raw": "",
+   "ms": 466,
+   "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  }
+ }
+}

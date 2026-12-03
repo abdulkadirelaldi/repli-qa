@@ -22,8 +22,10 @@ python3 -m unittest discover -s tests
 - Terminalden tek soru: `python3 src/router.py "01 83 02 C0 F1"`
 - JS ↔ Python eşleşme testi (Node 18+): `node tests/parity.mjs`
 - İsteğe bağlı LLM katmanı ve diferansiyel eval: `cp .env.example .env` → anahtarı yaz → `python3 eval_llm.py`
-  (iki modeli yalnız-LLM ve hibrit modda karşılaştırıp `eval_llm_report.md` üretir; anahtar olmadan çalışmaz,
-  bu teslimde rapor eklenmedi — CI ve eval tamamen deterministik moddadır)
+  (iki modeli yalnız-LLM ve hibrit modda karşılaştırıp [`eval_llm_report.md`](eval_llm_report.md) üretir; ham cevaplar
+  `eval_llm_raw.json`'da). Ölçülen modeller: `nvidia/nemotron-3.5-lightning:free` ve `nvidia/nemotron-3-ultra-550b-a55b:free`.
+  Özet: hibrit zincir altın %100 / holdout %71,4 ile deterministik router'la aynı; LLM hiçbir doğru kararı bozmadı,
+  yalnız-LLM modu ise router'ın gerisinde kaldı. CI ve `eval.py` tamamen deterministik moddadır
 - CI ön-değerlendirmesi: `python3 ../../.github/scripts/evaluate_pr.py --dir .`
 
 ## Demo Video
@@ -96,7 +98,11 @@ GitHub Pages yalnızca statik dosya sunar. Bu yüzden sayfa seçimi tarayıcıda
      `reason` alanına "geçerli" notu eklendi; kullanıcı en azından hattın sağlam olduğunu öğreniyor.
   4. Sahte bir modelle yapılan kuru diferansiyel eval, hibrit modda konu dışı soruların ("hava nasıl?") LLM'e gidip
      **yanlış klibe** yönlenebileceğini gösterdi. Bu yüzden LLM katmanı varsayılan olarak kapalı (`USE_LLM=0`) ve
-     yalnızca anahtar kelime eşiğinin altındaki sorularda devreye giriyor; gerçek modellerle ölçüm `eval_llm.py`'ye bırakıldı.
+     yalnızca anahtar kelime eşiğinin altındaki sorularda devreye giriyor. Gerçek modellerle ölçüm (`eval_llm_report.md`)
+     bunu doğruladı ve iki ders daha çıkardı: (a) düşünen modeller düşük `max_tokens` ile **boş cevap** dönüyor (router
+     bunları fallback'e çevirdi; `LLM_MAX_TOKENS` bu yüzden ayarlanabilir), (b) ilk seçilen `google/gemma-4-31b-it:free`
+     ücretsiz havuzda sürekli HTTP 429 verdiği için Nemotron Ultra ile değiştirildi; ücretsiz hesabın günlük istek
+     sınırı nedeniyle Ultra ölçümü raporda kapsam satırıyla açıkça belirtilmiştir.
   5. Katalog altın sete bakılarak ayarlandığı için %100 skorun iyimser olduğu baştan kabul edildi; holdout seti
      ayardan **önce** yazılıp kilitlendi (sonuç %71,4; hataların hepsi yanlış klip değil, güvenli fallback).
   6. Demo videonun ilk denemesinde sayfa cevap gelir gelmez aşağı kaydırıldığı için klip videosu kadraja hiç girmiyordu
