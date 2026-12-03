@@ -95,8 +95,8 @@ GitHub Pages yalnızca statik dosya sunar. Bu yüzden sayfa seçimi tarayıcıda
   3. CRC'si doğru, normal bir çerçeve yapıştırıldığında sistem sessizce fallback veriyordu. Bunun yerine çerçeve çözülüp
      `reason` alanına "geçerli" notu eklendi; kullanıcı en azından hattın sağlam olduğunu öğreniyor.
   4. Sahte bir modelle yapılan kuru diferansiyel eval, hibrit modda konu dışı soruların ("hava nasıl?") LLM'e gidip
-     **yanlış klibe** yönlenebileceğini gösterdi. Bu, eval raporunda bilinen risk olarak yazıldı; gerçek modellerin bu
-     durumdaki davranışı `eval_llm_report.md`'de ölçüldü.
+     **yanlış klibe** yönlenebileceğini gösterdi. Bu yüzden LLM katmanı varsayılan olarak kapalı (`USE_LLM=0`) ve
+     yalnızca anahtar kelime eşiğinin altındaki sorularda devreye giriyor; gerçek modellerle ölçüm `eval_llm.py`'ye bırakıldı.
   5. Katalog altın sete bakılarak ayarlandığı için %100 skorun iyimser olduğu baştan kabul edildi; holdout seti
      ayardan **önce** yazılıp kilitlendi (sonuç %71,4; hataların hepsi yanlış klip değil, güvenli fallback).
   6. Demo videonun ilk denemesinde sayfa cevap gelir gelmez aşağı kaydırıldığı için klip videosu kadraja hiç girmiyordu
