@@ -1,7 +1,7 @@
 {
   "version": 1,
   "domain": "Modbus RTU / RS-485 ve STM32 saha arızaları",
-  "wait_video": null,
+  "wait_video": "clips/WAIT_LOOP.mp4",
   "clips": [
     {
       "clip_id": "NO_RESPONSE_01",
@@ -31,7 +31,8 @@
         "# 2) Hatta istek gidiyor mu? Lojik analizör: CH0 = RO çıkışı",
         "# 3) Gidiyorsa slave tarafında DE/RE ve RX kesmesini kontrol et"
       ],
-      "warning": "Timeout'u körlemesine 5 saniyeye çıkarmak sorunu çözmez, sadece gizler."
+      "warning": "Timeout'u körlemesine 5 saniyeye çıkarmak sorunu çözmez, sadece gizler.",
+      "video": "clips/NO_RESPONSE_01.mp4"
     },
     {
       "clip_id": "CRC_ERROR_01",
@@ -57,7 +58,8 @@
         "# Beklenen: 0xa84 → hatta 84 0A sırasıyla görünmeli",
         "# Hep bozuksa: parite/baud; arada bir bozuksa: sonlandırma ve topraklama"
       ],
-      "warning": "Arada bir gelen CRC hatası normaldir; master yeniden denemeli. Sürekli geliyorsa ayar ya da kablo sorunu var."
+      "warning": "Arada bir gelen CRC hatası normaldir; master yeniden denemeli. Sürekli geliyorsa ayar ya da kablo sorunu var.",
+      "video": "clips/CRC_ERROR_01.mp4"
     },
     {
       "clip_id": "TERMINATION_01",
@@ -85,7 +87,8 @@
         "# 30 Ω civarı → fazladan sonlandırma var, modüldeki R7'yi sök",
         "# Boşta A–B ≥ 200 mV için: A→5V ve B→GND, 560 Ω bias (tek noktadan)"
       ],
-      "warning": "Sonlandırmayı her cihaza koymak en yaygın hatadır."
+      "warning": "Sonlandırmayı her cihaza koymak en yaygın hatadır.",
+      "video": "clips/TERMINATION_01.mp4"
     },
     {
       "clip_id": "AB_POLARITY_01",
@@ -111,7 +114,8 @@
         "# Negatifse bir cihazda A/B ters → iki teli yer değiştir",
         "# Sonra tek istek gönder ve cevabın CRC'sine bak"
       ],
-      "warning": "Bazı modüllerde D+ = B'dir. Etikete değil, ölçüme güven."
+      "warning": "Bazı modüllerde D+ = B'dir. Etikete değil, ölçüme güven.",
+      "video": "clips/AB_POLARITY_01.mp4"
     },
     {
       "clip_id": "DE_RE_TIMING_01",
@@ -149,7 +153,8 @@
         "HAL_GPIO_WritePin(DE_GPIO_Port, DE_Pin, GPIO_PIN_RESET);",
         "# Alternatif: CubeMX → USART1 → Hardware Flow Control (RS485) = DE"
       ],
-      "warning": "TXE değil TC bayrağını bekle: TXE yalnızca tamponun boşaldığını söyler, baytın hattan çıktığını değil."
+      "warning": "TXE değil TC bayrağını bekle: TXE yalnızca tamponun boşaldığını söyler, baytın hattan çıktığını değil.",
+      "video": "clips/DE_RE_TIMING_01.mp4"
     },
     {
       "clip_id": "FRAME_GAP_01",
@@ -179,7 +184,8 @@
         "void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *h, uint16_t n) { frame_ready(rx, n); }",
         "# Linux tarafında: FTDI latency_timer=1 yap, yoksa paketler 16 ms gruplanır"
       ],
-      "warning": "USB-RS485 dönüştürücüde zaman damgaları milisaniye düzeyinde kayar; çerçeve sınırını USB tarafında ölçmeye çalışma."
+      "warning": "USB-RS485 dönüştürücüde zaman damgaları milisaniye düzeyinde kayar; çerçeve sınırını USB tarafında ölçmeye çalışma.",
+      "video": "clips/FRAME_GAP_01.mp4"
     },
     {
       "clip_id": "EXC_ILLEGAL_FUNC_01",
@@ -201,7 +207,8 @@
         "# 03 = holding register oku, 04 = input register oku, 06 = tek yaz, 16 = çoklu yaz",
         "mbpoll -m rtu -a 1 -t 4 -r 1 -c 1 /dev/ttyUSB0   # 4 = holding (03)"
       ],
-      "warning": "Exception cevabı aslında iyi haberdir: hat, baud ve adres doğru, slave seni duyuyor."
+      "warning": "Exception cevabı aslında iyi haberdir: hat, baud ve adres doğru, slave seni duyuyor.",
+      "video": "clips/EXC_ILLEGAL_FUNC_01.mp4"
     },
     {
       "clip_id": "EXC_ILLEGAL_ADDR_01",
@@ -230,7 +237,8 @@
         "# İstek: 01 03 00 00 00 01 84 0A (adres 0, 1 register)",
         "# Exception 02 → adres aralığı dışı, 03 → sayı/değer geçersiz"
       ],
-      "warning": "Bazı kütüphaneler (ör. mbpoll -r) 1 tabanlıdır, bazıları (pymodbus) 0 tabanlıdır."
+      "warning": "Bazı kütüphaneler (ör. mbpoll -r) 1 tabanlıdır, bazıları (pymodbus) 0 tabanlıdır.",
+      "video": "clips/EXC_ILLEGAL_ADDR_01.mp4"
     },
     {
       "clip_id": "EXC_SLAVE_FAIL_01",
@@ -253,7 +261,8 @@
         "# 04 (failure): slave firmware loguna / sensör bağlantısına bak",
         "# Kendi slave'inse: işleyicide uzun blokajlı kod var mı?"
       ],
-      "warning": "Busy cevabını sonsuz döngüde tekrar sormak hattı kilitler."
+      "warning": "Busy cevabını sonsuz döngüde tekrar sormak hattı kilitler.",
+      "video": "clips/EXC_SLAVE_FAIL_01.mp4"
     },
     {
       "clip_id": "BYTE_ORDER_01",
@@ -285,7 +294,8 @@
         "struct.unpack('>f', struct.pack('>HH', *regs))       # ABCD",
         "struct.unpack('>f', struct.pack('>HH', *regs[::-1])) # CDAB"
       ],
-      "warning": "Önce 16-bit tek bir register ile test et; o doğruysa sorun yalnızca birleştirme sırasıdır."
+      "warning": "Önce 16-bit tek bir register ile test et; o doğruysa sorun yalnızca birleştirme sırasıdır.",
+      "video": "clips/BYTE_ORDER_01.mp4"
     },
     {
       "clip_id": "PARITY_CONFIG_01",
@@ -310,7 +320,8 @@
         "huart1.Init.StopBits   = UART_STOPBITS_1;",
         "# Parite yoksa (8N1) standart 2 stop bit ister: 8N2"
       ],
-      "warning": "Parite kapatıyorsan standart, 2 stop bit kullanmanı ister."
+      "warning": "Parite kapatıyorsan standart, 2 stop bit kullanmanı ister.",
+      "video": "clips/PARITY_CONFIG_01.mp4"
     },
     {
       "clip_id": "BAUD_CLOCK_01",
@@ -337,7 +348,8 @@
         "# Farklıysa: CubeMX → RCC → HSE 'Crystal' mi 'Bypass (ST-Link MCO)' mı?",
         "# Nucleo'da HSE genelde ST-Link'ten 8 MHz MCO ile gelir"
       ],
-      "warning": "%2'den büyük saat sapması, ölçüm cihazı düzgün gösterse bile UART'ı bozar."
+      "warning": "%2'den büyük saat sapması, ölçüm cihazı düzgün gösterse bile UART'ı bozar.",
+      "video": "clips/BAUD_CLOCK_01.mp4"
     },
     {
       "clip_id": "ID_CONFLICT_01",
@@ -364,7 +376,8 @@
         "for id in $(seq 1 247); do mbpoll -m rtu -a $id -t 3 -r 1 -c 1 -1 /dev/ttyUSB0 2>/dev/null | grep -q Read && echo \"bulundu: $id\"; done",
         "# Adres 0 yayın (broadcast) adresidir: cevap dönmez"
       ],
-      "warning": "Broadcast (adres 0) ile okuma yapılmaz; slave'ler cevap vermez."
+      "warning": "Broadcast (adres 0) ile okuma yapılmaz; slave'ler cevap vermez.",
+      "video": "clips/ID_CONFLICT_01.mp4"
     },
     {
       "clip_id": "HARDFAULT_01",
@@ -390,7 +403,8 @@
         "# Yığından PC: SP+24 adresindeki değer → addr2line -e build/app.elf 0x0800xxxx",
         "# Stack boyutunu artır: linker'da _Min_Stack_Size = 0x800"
       ],
-      "warning": "Kesmede (ISR) printf ya da HAL_Delay çağırmak HardFault ve kilitlenmenin klasik sebebidir."
+      "warning": "Kesmede (ISR) printf ya da HAL_Delay çağırmak HardFault ve kilitlenmenin klasik sebebidir.",
+      "video": "clips/HARDFAULT_01.mp4"
     },
     {
       "clip_id": "UART_RX_STUCK_01",
@@ -419,7 +433,8 @@
         "}",
         "void HAL_UART_ErrorCallback(UART_HandleTypeDef *h) { __HAL_UART_CLEAR_OREFLAG(h); HAL_UART_Receive_IT(h, &rx_byte, 1); }"
       ],
-      "warning": "Kalıcı çözüm DMA + IDLE kesmesidir; bayt bayt kesme 115200 baud'da yetişmeyebilir."
+      "warning": "Kalıcı çözüm DMA + IDLE kesmesidir; bayt bayt kesme 115200 baud'da yetişmeyebilir.",
+      "video": "clips/UART_RX_STUCK_01.mp4"
     },
     {
       "clip_id": "STLINK_CONNECT_01",
@@ -446,7 +461,8 @@
         "openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c 'reset_config srst_only connect_assert_srst' -c init -c 'reset halt'",
         "# CubeMX: SYS → Debug = Serial Wire (PA13/PA14 serbest kalsın)"
       ],
-      "warning": "PA13/PA14'ü GPIO yaparsan bir sonraki yüklemede kartı yine bu yöntemle kurtarman gerekir."
+      "warning": "PA13/PA14'ü GPIO yaparsan bir sonraki yüklemede kartı yine bu yöntemle kurtarman gerekir.",
+      "video": "clips/STLINK_CONNECT_01.mp4"
     },
     {
       "clip_id": "PRINTF_01",
@@ -471,7 +487,8 @@
         "# Float için: LDFLAGS += -u _printf_float",
         "screen /dev/tty.usbmodem* 115200"
       ],
-      "warning": "Modbus'u USART1'de, printf'i USART2'de tut. İkisi aynı UART'ı paylaşırsa çerçeveler bozulur."
+      "warning": "Modbus'u USART1'de, printf'i USART2'de tut. İkisi aynı UART'ı paylaşırsa çerçeveler bozulur.",
+      "video": "clips/PRINTF_01.mp4"
     },
     {
       "clip_id": "FALLBACK_01",
@@ -483,7 +500,8 @@
         "# Örnek iyi soru: 'Slave 3 cevap vermiyor, 19200 8E1, timeout alıyorum'",
         "# Ya da çerçeveyi yapıştır: 01 83 02 C0 F1"
       ],
-      "warning": "Talimat değiştirme, başka sistemlere saldırı ya da konu dışı isteklerde bu klip oynar."
+      "warning": "Talimat değiştirme, başka sistemlere saldırı ya da konu dışı isteklerde bu klip oynar.",
+      "video": "clips/FALLBACK_01.mp4"
     }
   ]
 }

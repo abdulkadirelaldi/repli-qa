@@ -47,7 +47,8 @@ src/router.py           Ana router: guard → frame → keyword → (isteğe ba�
 index.html              Sayfa (GitHub Pages giriş noktası)
 web/router.js           router.py + frame.py'nin tarayıcı eşleniği (LLM'siz)
 web/app.js · style.css  Osiloskoplu bekleme döngüsü + klip oynatıcı + "Neden seçildi?"
-clips/                  Çekilmiş video klipler (catalog.json'daki "video" alanı)
+clips/                  18 seslendirmeli arıza klibi + WAIT_LOOP.mp4 (tools/make_clips.py üretir)
+tools/make_clips.py     Klip üretici: katalogdaki metinden TR seslendirme + terminal/osiloskop animasyonu
 tests/golden_eval.json  38 soruluk altın set (normal / boundary / adversarial / repeat)
 tests/holdout_eval.json 14 soruluk, ayar yapılmamış set
 tests/test_router.py    29 birim testi
@@ -56,10 +57,20 @@ eval.py                 Eval koşucusu → eval_report.md
 eval_llm.py             İki modelin diferansiyel eval'i → eval_llm_report.md
 ```
 
+## Klipler Nasıl Üretildi? (Yol B · özgün set)
+`clips/` altındaki **18 klip ve bekleme döngüsü** bu proje için sıfırdan üretildi; hiçbir hazır video kullanılmadı.
+`tools/make_clips.py` her klip için:
+- katalogdaki `script` metnini macOS'un Türkçe sesiyle (`say -v Yelda`) seslendirir; ekrandaki altyazı ve sayfadaki transkript aynı metindir,
+- başlığı, klip kimliğinin baytlarını RS-485 A/B sinyali olarak kayan bir osiloskopu, sırayla "yazılan" teşhis komutlarını ve uyarıyı çizer (Pillow),
+- ffmpeg ile 1280×720 H.264 olarak kodlar (klip başına ~250 KB, toplam 5,6 MB).
+
+Katalogda bir metin değişirse `python3 tools/make_clips.py <CLIP_ID>` ile klip yeniden üretilir; video ile transkript hiçbir zaman kopmaz.
+`WAIT_LOOP.mp4` sessiz ve dikişsiz dönen bekleme döngüsüdür; video yüklenemezse arayüz canlı osiloskop animasyonuna geri döner.
+
 ## Bekleme Döngüsü
 Spinner yerine sorunun kendisi hatta "gönderilir": metin ya da yapıştırılan çerçeve baytları, **19200 baud 8E1** UART
 çerçevesine (start + 8 veri LSB-önce + çift parite + stop) çevrilip RS-485'in A ve B hatlarında diferansiyel sinyal
-olarak osiloskopta akar. `catalog.json`'daki `wait_video` doluysa çekilmiş döngü videosu oynar.
+olarak osiloskopta akar. `catalog.json`'daki `wait_video` (`clips/WAIT_LOOP.mp4`) bekleme süresince döngüde oynar.
 
 ## Neden İki Router Var?
 GitHub Pages yalnızca statik dosya sunar. Bu yüzden sayfa seçimi tarayıcıda `web/router.js` ile yapar; asıl kaynak ve
@@ -82,3 +93,5 @@ GitHub Pages yalnızca statik dosya sunar. Bu yüzden sayfa seçimi tarayıcıda
      durumdaki davranışı `eval_llm_report.md`'de ölçüldü.
   5. Katalog altın sete bakılarak ayarlandığı için %100 skorun iyimser olduğu baştan kabul edildi; holdout seti
      ayardan **önce** yazılıp kilitlendi (sonuç %71,4; hataların hepsi yanlış klip değil, güvenli fallback).
+  6. Klip üreticisinin ilk sürümünde uyarı satırındaki "⚠" simgesi seçilen fontta olmadığı için videoda boş kutu olarak
+     çıkıyordu; kareleri tek tek kontrol ederken fark edildi ve "Dikkat:" önekiyle değiştirildi.

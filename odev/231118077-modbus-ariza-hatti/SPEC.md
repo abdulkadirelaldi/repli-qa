@@ -42,7 +42,7 @@ LLM'den ve anahtar kelimeden önce çalışan deterministik bir **frame katmanı
 | PRINTF_01 | stm32 | printf / _write / float |
 | FALLBACK_01 | fallback | Belirsiz / konu dışı / saldırı |
 
-Her klipte `title`, `script` (anlatım/transkript), `steps` (komut ve kod), `warning` ve isteğe bağlı `video` alanı vardır.
+Her klipte `title`, `script` (anlatım/transkript), `steps` (komut ve kod), `warning` ve `video` (`clips/<CLIP_ID>.mp4`) alanı vardır. Videolar `tools/make_clips.py` ile katalog metninden üretilir; bekleme döngüsü `clips/WAIT_LOOP.mp4`.
 
 ## 3. Kesin JSON Çıktı Sözleşmesi
 `route(query: str) -> dict` her zaman şu şemayı döner:

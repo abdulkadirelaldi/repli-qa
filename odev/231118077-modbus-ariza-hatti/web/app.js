@@ -93,7 +93,7 @@ function startWaiting(query) {
     if (cat.wait_video && waitTimer) { // hâlâ bekliyorsak çekilmiş bekleme döngüsü videosunu oynat
       v.src = asset(cat.wait_video);
       v.classList.remove("hidden");
-      $("scope").classList.add("hidden");
+      screens.waiting.classList.add("has-video"); // videoda terminal ve sinyal zaten var
       v.play().catch(() => {});
     }
   });
@@ -110,7 +110,7 @@ function stopWaiting() {
   cancelAnimationFrame(scopeRaf);
   const v = $("waitVideo");
   v.pause(); v.removeAttribute("src"); v.classList.add("hidden");
-  $("scope").classList.remove("hidden");
+  screens.waiting.classList.remove("has-video");
 }
 
 function speak(text) {

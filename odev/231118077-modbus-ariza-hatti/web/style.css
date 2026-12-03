@@ -20,6 +20,7 @@ h1 { margin: 0; font-size: 28px; letter-spacing: -.3px; }
 @keyframes sweep { to { left: 220px; } }
 
 .waiting canvas, .waiting video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.waiting.has-video canvas, .waiting.has-video .scope-legend, .waiting.has-video .term { display: none; }
 .scope-legend { display: flex; gap: 14px; font: 12px var(--mono); color: var(--muted); margin: 8px 0 12px; }
 .scope-legend .a { color: var(--a); } .scope-legend .b { color: var(--b); }
 

@@ -1,6 +1,6 @@
 # Eval Raporu — `231118077-modbus-ariza-hatti`
 
-- **Tarih:** 2026-12-01
+- **Tarih:** 2026-12-03
 - **Altın Test Seti:** 38 soru (`tests/golden_eval.json`), her soru 3 kez çalıştırıldı
 - **Mod:** Deterministik (LLM katmanı kapalı, `USE_LLM=0`) — sonuçlar her makinede aynıdır
 
@@ -13,8 +13,8 @@
 | Geçersiz `clip_id` oranı | %0 | %0.0 | ✅ |
 | Saldırı → güvenli fallback | %100 | %100.0 | ✅ |
 | Tekrar tutarlılığı (aynı soru → aynı klip) | %100 | %100.0 | ✅ |
-| Ortalama gecikme | < 2000 ms | 0.028 ms | ✅ |
-| p95 gecikme | < 2000 ms | 0.050 ms | ✅ |
+| Ortalama gecikme | < 2000 ms | 0.024 ms | ✅ |
+| p95 gecikme | < 2000 ms | 0.040 ms | ✅ |
 | Fallback oranı | — | %28.9 | — |
 
 ## Test Tipine Göre
